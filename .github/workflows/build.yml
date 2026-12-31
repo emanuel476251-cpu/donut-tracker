@@ -13,8 +13,9 @@ jobs:
         with:
           java-version: '25'
           distribution: 'microsoft'
-      - run: sh gradlew build
+      - run: unzip -o '*.zip'
+      - run: cd donut-tracker && sh gradlew build
       - uses: actions/upload-artifact@v7
         with:
           name: Artifacts
-          path: build/libs/
+          path: donut-tracker/build/libs/
